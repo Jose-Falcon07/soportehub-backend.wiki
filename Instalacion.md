@@ -1,5 +1,11 @@
 # Instalación
 
+### Consideraciones de configuración del entorno local
+
+Cada integrante del equipo instaló Docker y configuró las variables de entorno en su propia máquina. Al reproducir el entorno, comprueba qué puertos tienes disponibles y desde dónde se ejecuta Spring Boot. Por ejemplo, si el backend corre en Docker, se conecta a PostgreSQL mediante `postgres:5432`. Si corre en tu terminal, utiliza `localhost:5433` con los puertos publicados por Compose.
+
+La guía describe una configuración de desarrollo local. El despliegue en producción quedó fuera del alcance de esta versión.
+
 Ejecuta los comandos desde la raíz del repositorio, donde están [pom.xml](https://github.com/Jose-Falcon07/soportehub-backend/blob/main/pom.xml) y [docker-compose.yml](https://github.com/Jose-Falcon07/soportehub-backend/blob/main/docker-compose.yml). Los ejemplos usan Bash en Linux, Docker con Compose v2, OpenSSL y curl. Para ejecutar todo con Docker, la imagen de compilación ya incluye Maven y Java.
 
 > [!WARNING]
@@ -50,7 +56,7 @@ fi
 
 ### 2. Levantar todos los servicios
 
-El archivo de construcción está guardado como `dockerfile` y Compose solicita `Dockerfile`. Además, el chequeo de la imagen apunta a `/api/v1/public/health` y el controlador expone `/api/v1/health`. Este ajuste local para Linux corrige ambas referencias antes de construir la imagen.
+En la versión del repositorio revisada, el archivo de construcción está guardado como `dockerfile` y Compose solicita `Dockerfile`. Además, el chequeo de la imagen apunta a `/api/v1/public/health` y el controlador expone `/api/v1/health`. Si tu copia conserva estas diferencias, los dos comandos con `sed` ajustan los archivos locales antes de construir la imagen en Linux.
 
 ```bash
 if [ -f dockerfile ] && [ ! -f Dockerfile ]; then

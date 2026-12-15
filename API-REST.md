@@ -1,5 +1,11 @@
 # API REST
 
+### Estado de la integración
+
+El equipo realizó pruebas funcionales en **Postman** durante el desarrollo. Todas las solicitudes evaluadas devolvieron los resultados esperados. **La integración de la API REST con el resto de la aplicación quedó pendiente.** Las pruebas directas en Postman permitieron comprobar el comportamiento de los endpoints evaluados de forma independiente.
+
+Las rutas de esta guía corresponden a los controladores de la versión revisada. Los ejemplos permiten repetir las comprobaciones en otro equipo.
+
 La URL base local es `http://localhost:8081`. Usa el UUID del ticket en `{id}`. Los cuerpos de las operaciones REST se envían con `Content-Type: application/json`.
 
 > [!IMPORTANT]

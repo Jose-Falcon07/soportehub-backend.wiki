@@ -1,5 +1,7 @@
 # Diagnóstico
 
+Los siguientes escenarios sirven para diagnosticar una instalación local. Antes de cambiar archivos, compara los valores de tu equipo con los de Compose.
+
 | Síntoma | Qué revisar |
 | --- | --- |
 | Docker no encuentra el archivo de construcción | Comprueba las mayúsculas del nombre y la referencia `build.dockerfile` en Compose. |
